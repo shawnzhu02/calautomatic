@@ -1,0 +1,50 @@
+name: Daily STEM Cal.com Sync
+
+on:
+  schedule:
+    # Runs at 1:00 AM UTC every day
+    # ⚠️ ADJUST FOR YOUR TIMEZONE:
+    # EST (UTC-5): '0 6 * * *'
+    # CST (UTC-6): '0 7 * * *'
+    # MST (UTC-7): '0 8 * * *'
+    # PST (UTC-8): '0 9 * * *'
+    - cron: '0 6 * * *'  # 1 AM EST (CHANGE THIS!)
+  
+  # Allows manual trigger from Actions tab
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: |
+        pip install requests icalendar python-dotenv
+    
+    - name: Run sync script
+      env:
+        CALCOM_API_KEY: ${{ secrets.CALCOM_API_KEY }}
+        CALCOM_SCHEDULE_IDS: ${{ secrets.CALCOM_SCHEDULE_IDS }}
+        ICS_URL: ${{ secrets.ICS_URL }}
+        PREVIEW_ONLY: false
+        DAYS_AHEAD: 7
+      run: |
+        python stem_calcom_sync_v2.py
+    
+    - name: Upload logs on failure
+      if: failure()
+      uses: actions/upload-artifact@v3
+      with:
+        name: sync-logs
+        path: |
+          *.log
+        retention-days: 7
