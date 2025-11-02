@@ -27,8 +27,8 @@ WEEKDAY_AVAILABILITY = {
     "Wednesday": [{"startTime": "10:00", "endTime": "12:00"}],
     "Thursday": [{"startTime": "10:00", "endTime": "12:00"}],
     "Friday": [{"startTime": "10:00", "endTime": "12:00"}],
-    "Saturday": [{"startTime": "10:00", "endTime": "12:00"}],
-    "Sunday": [{"startTime": "10:00", "endTime": "12:00"}],
+    "Saturday": [],
+    "Sunday": [],
 }
 
 # STEM day availability (overrides the regular schedule on specific dates)
