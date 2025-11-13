@@ -57,14 +57,12 @@ STEM_DAY_ADDITIONAL_TIMES = {
     ],
     "Tuesday": [
         {"startTime": "07:30", "endTime": "08:00"},
-        {"startTime": "15:30", "endTime": "17:00"}
     ],
     "Wednesday": [
         {"startTime": "07:30", "endTime": "08:00"},
     ],
     "Thursday": [
         {"startTime": "07:30", "endTime": "08:00"},
-        {"startTime": "15:30", "endTime": "17:00"}
     ],
     "Friday": [
         {"startTime": "07:30", "endTime": "08:00"},
