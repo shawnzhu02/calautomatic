@@ -152,7 +152,7 @@ def build_weekday_availability():
     return availability
 
 
-def build_stem_overrides(stem_days, days_ahead=14):
+def build_stem_overrides(stem_days, days_ahead=7):
     """
     Build overrides array for STEM days.
     Returns list of override objects with date-specific availability.
@@ -170,8 +170,9 @@ def build_stem_overrides(stem_days, days_ahead=14):
         
         # Only process dates within the lookahead window
         if today <= date_obj <= end_date:
-            if day_letter in STEM_AVAILABILITY:
-                settings = STEM_AVAILABILITY[day_letter]
+            match_key = next((k for k in STEM_AVAILABILITY if k in day_letter), None)
+            if match_key:
+                settings = STEM_AVAILABILITY[match_key]
                 
                 # Get the day of week (Monday, Tuesday, etc.)
                 day_of_week = date_obj.strftime("%A")
