@@ -31,21 +31,32 @@ WEEKDAY_AVAILABILITY = {
     "Sunday": [],
 }
 
-# STEM day availability (overrides the regular schedule on specific dates)
-# These are the times you're available on STEM rotation days
+# STEM_AVAILABILITY supports flexible time slots:
+# - None: no availability
+# - Single dict: {"start": "HH:MM", "end": "HH:MM"}
+# - List of dicts: [{"start": "HH:MM", "end": "HH:MM"}, ...] for multiple slots
 STEM_AVAILABILITY = {
     "A Day": {"start": "11:30", "end": "12:15"},
-    "B Day": None,  # No availability - will mark as unavailable
+    "B Day": None, 
     "C Day": {"start": "13:30", "end": "14:30"},
     "D Day": {"start": "11:30", "end": "12:15"},
     "E Day": {"start": "11:30", "end": "12:15"},
-    "F Day": None,  # No availability - will mark as unavailable
+    "F Day": {"start": "08:00", "end": "09:30"},
     "G Day": {"start": "13:30", "end": "14:30"},
-    "H Day": {"start": "11:30", "end": "12:15"},
-    "I Day": {"start": "11:30", "end": "12:15"},
-    "J Day": None,  # No availability - will mark as unavailable
+    "H Day": [
+        {"start": "11:30", "end": "12:15"},
+        {"start": "08:00", "end": "08:45"}
+    ],
+    "I Day": [
+        {"start": "11:30", "end": "12:15"},
+        {"start": "08:00", "end": "08:45"}
+    ],
+    "J Day": {"start": "08:00", "end": "09:30"},
     "K Day": {"start": "13:30", "end": "14:30"},
-    "L Day": {"start": "11:30", "end": "12:15"},
+    "L Day": [
+        {"start": "11:30", "end": "12:15"},
+        {"start": "08:00", "end": "08:45"}
+    ],
 }
 
 # Additional availability times that get ADDED to STEM days based on day of week
@@ -158,8 +169,8 @@ def build_stem_overrides(stem_days, days_ahead=7):
     Returns list of override objects with date-specific availability.
     
     For each STEM day, this will include:
-    1. The STEM-specific time (e.g., A Day = 11:30-12:15)
-    2. Additional day-of-week specific times (e.g., Monday = 07:30-08:00, 15:30-17:00)
+    1. The STEM-specific time(s) (supports multiple time slots per day)
+    2. Additional day-of-week specific times (e.g., Monday = 07:30-08:00)
     """
     today = datetime.today().date()
     end_date = today + timedelta(days=days_ahead)
@@ -178,13 +189,17 @@ def build_stem_overrides(stem_days, days_ahead=7):
                 day_of_week = date_obj.strftime("%A")
                 
                 if settings:  # Has STEM availability
-                    # Add the STEM-specific time slot
-                    overrides.append({
-                        "date": date_str,
-                        "startTime": settings["start"],
-                        "endTime": settings["end"]
-                    })
-                    print(f"   📌 Override for {date_str} ({day_letter}, {day_of_week}): {settings['start']}-{settings['end']}")
+                    # Handle both single dict and list of dicts
+                    time_slots = settings if isinstance(settings, list) else [settings]
+                    
+                    # Add all STEM-specific time slots
+                    for time_slot in time_slots:
+                        overrides.append({
+                            "date": date_str,
+                            "startTime": time_slot["start"],
+                            "endTime": time_slot["end"]
+                        })
+                        print(f"   📌 Override for {date_str} ({day_letter}, {day_of_week}): {time_slot['start']}-{time_slot['end']}")
                     
                     # Add additional day-of-week specific time slots
                     if day_of_week in STEM_DAY_ADDITIONAL_TIMES:
@@ -197,7 +212,7 @@ def build_stem_overrides(stem_days, days_ahead=7):
                             })
                             print(f"      ➕ Additional time: {time_slot['startTime']}-{time_slot['endTime']}")
                     
-                else:  # No availability (B, F, J days)
+                else:  # No availability (None)
                     # Even if STEM day has no availability, check if there are day-of-week times
                     if day_of_week in STEM_DAY_ADDITIONAL_TIMES:
                         additional_times = STEM_DAY_ADDITIONAL_TIMES[day_of_week]
@@ -297,7 +312,11 @@ def display_schedule_preview(schedule_id, stem_days, days_ahead=14):
                 print(f"\n   {date_str} ({day_letter}, {day_of_week}):")
                 
                 if settings:
-                    print(f"      • STEM time: {settings['start']} - {settings['end']}")
+                    # Handle both single dict and list of dicts
+                    time_slots = settings if isinstance(settings, list) else [settings]
+                    print(f"      • STEM time(s):")
+                    for time_slot in time_slots:
+                        print(f"        - {time_slot['start']} - {time_slot['end']}")
                 else:
                     print(f"      • STEM time: NONE")
                 
