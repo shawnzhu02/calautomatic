@@ -22,11 +22,11 @@ CALCOM_API_VERSION = "2024-06-11"
 # Day of week base availability (used for regular weekday scheduling)
 # Format: HH:MM in 24-hour format
 WEEKDAY_AVAILABILITY = {
-    "Monday": [{"startTime": "10:00", "endTime": "12:00"}],
-    "Tuesday": [{"startTime": "10:00", "endTime": "12:00"}],
-    "Wednesday": [{"startTime": "10:00", "endTime": "12:00"}],
-    "Thursday": [{"startTime": "10:00", "endTime": "12:00"}],
-    "Friday": [{"startTime": "10:00", "endTime": "12:00"}],
+    "Monday": [],
+    "Tuesday": [],
+    "Wednesday": [],
+    "Thursday": [],
+    "Friday": [],
     "Saturday": [],
     "Sunday": [],
 }
