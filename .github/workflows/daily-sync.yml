@@ -1,16 +1,11 @@
+#yml script to automatiaclly run this everyday at 4am
+
 name: Daily STEM Cal.com Sync
 
 on:
   schedule:
-    # Runs at 1:00 AM UTC every day
-    # ⚠️ ADJUST FOR YOUR TIMEZONE:
-    # EST (UTC-5): '0 6 * * *'
-    # CST (UTC-6): '0 7 * * *'
-    # MST (UTC-7): '0 8 * * *'
-    # PST (UTC-8): '0 9 * * *'
-    - cron: '0 4 * * *'  # 12AM EST
-  
-  # Allows manual trigger from Actions tab
+    - cron: '0 4 * * *'
+
   workflow_dispatch:
 
 jobs:
@@ -47,4 +42,5 @@ jobs:
         name: sync-logs
         path: |
           *.log
+        #have availability for 7 days MAX no more than that
         retention-days: 7

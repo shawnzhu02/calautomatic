@@ -1,1 +1,3 @@
-Based on the letter days at Downingtown STEM Academy. puts specific dates to meet for cal.com
+My school has different schedules everyday so my class times would vary drastically. There was no consistent pattern between the weekdays. Monday I could have had lunch at 11:15, or at 1:15. This was a pain especially when I asked people to call me on my Cal.com. This script uses the one consistent piece of informationn: what letter day is it?
+
+Letter days are the only consistent piece of information that could determine the exact times I was free. This script parses the data from a calendar file (ICS) and uses the Cal.com API to manually set my availabilities for the week. Hassle free and has worked for the rest of my time at school here!
